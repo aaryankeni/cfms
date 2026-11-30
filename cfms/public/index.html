@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CFMS – College Feedback Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F8;--card:#fff;--ink:#14283C;--mut:#556575;--line:#D5DDE6;--br:#0F5C63;--onb:#fff;--ac:#F2A900;--bad:#B3261E;--okb:#E3F3EC;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1923;--card:#16242F;--ink:#E7EEF4;--mut:#9DB0C1;--line:#28394A;--br:#46BCC4;--onb:#06222A;--ac:#F2B53A;--bad:#FF8A80;--okb:#173A2E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1923;--card:#16242F;--ink:#E7EEF4;--mut:#9DB0C1;--line:#28394A;--br:#46BCC4;--onb:#06222A;--ac:#F2B53A;--bad:#FF8A80;--okb:#173A2E;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.4rem}h2{font-size:1.25rem;margin:1.6rem 0 .6rem}h3{font-size:1.05rem}
+p{margin:.2rem 0}.sub,.row p,.hint,.empty{color:var(--mut)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.2rem;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font-size:1.4rem;font-weight:700;color:var(--br)}.brand small{font:500 .85rem Figtree,sans-serif;color:var(--mut);margin-left:.6rem}
+.who{display:flex;gap:.6rem;align-items:center}
+.chip{display:inline-block;padding:.2rem .7rem;border-radius:99px;background:var(--okb);color:var(--ink);font-size:.85rem;font-weight:600;white-space:nowrap}
+.nav{display:flex;gap:.4rem;padding:.6rem 1.2rem;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--card)}
+.nav button{border:0;background:none;padding:.45rem .9rem;border-radius:8px;white-space:nowrap;font-weight:500}
+.nav .on{background:var(--br);color:var(--onb)}
+.wrap{max-width:880px;margin:0 auto;padding:1.6rem 1.2rem 3rem}
+.pri{background:var(--br);color:var(--onb);border:0;border-radius:10px;padding:.65rem 1.2rem;font-weight:600;white-space:nowrap}
+.ghost,.sm{background:none;border:1px solid var(--line);border-radius:8px;padding:.35rem .8rem}
+.ghost{margin-bottom:1rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--br);border-radius:4px;padding:1rem 1.2rem;margin:.7rem 0}
+.row>div{flex:1;min-width:0}
+.lg{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center;max-width:1040px;margin:0 auto;padding:2rem 1.4rem}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem)}.hero p{max-width:34rem;margin:.8rem 0 1.6rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.6rem;display:grid;gap:1rem}
+.card h2{margin:0}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap}
+.tabs button{flex:1;border:1px solid var(--line);background:none;border-radius:8px;padding:.45rem .3rem}
+.tabs .on{background:var(--br);color:var(--onb);border-color:var(--br)}
+label{display:grid;gap:.3rem;font-weight:500}
+input:not([type=radio]):not([type=checkbox]),select,textarea{padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+.err{color:var(--bad);min-height:1.4rem;font-weight:500}
+.ok{background:var(--okb);padding:.7rem 1rem;border-radius:8px;font-weight:500;margin-bottom:1rem}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.tile{position:relative;display:grid;gap:0;justify-items:center;padding:.7rem .2rem;border:1.5px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-weight:400}
+.tile b{font:700 1.5rem "Bricolage Grotesque",sans-serif}.tile span{font-size:.72rem;color:var(--mut)}
+.tile input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.tile:has(input:checked){background:var(--br);border-color:var(--br);color:var(--onb)}
+.tile:has(input:checked) span{color:var(--onb)}
+.tile:has(input:focus-visible){outline:3px solid var(--ac);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0 0 1.3rem}legend{font-weight:600;margin-bottom:.5rem;padding:0}
+.chk{display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0;font-weight:400}.chk input{margin-top:.3rem}
+.blk{margin-top:.5rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1rem 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.stats b{display:block;font:700 2rem "Bricolage Grotesque",sans-serif;color:var(--br)}.stats span{color:var(--mut);font-size:.9rem}
+.br{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 3rem;gap:.8rem;align-items:center;margin:.45rem 0}
+.br i{height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.br i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--ac);border-radius:6px}
+.br b{text-align:right}
+blockquote{margin:.5rem 0;padding:.4rem 1rem;border-left:4px solid var(--ac);background:var(--card)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600}
+.empty{padding:1.2rem 0}
+@media(max-width:760px){.lg{grid-template-columns:1fr;gap:1.6rem}.row{flex-direction:column;align-items:stretch}.br{grid-template-columns:1fr 1fr 2.6rem}.brand small{display:none}}
+@media(prefers-reduced-motion:no-preference){.tile{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const API=(window.CFMS_API||"").replace(/\/$/,"");
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const Q={t:["Explains concepts clearly","Comes prepared to every class","Answers doubts patiently","Uses examples and practice problems","Completes the syllabus on time"],f:["Laboratory equipment","Library resources","Classroom comfort and cleanliness","Campus Wi‑Fi and network","Overall college experience"]};
+const L=["","Poor","Fair","Good","Very good","Excellent"];
+const U={student:{l:"Student",id:"STU-2026",nav:[["home","Open forms"],["hist","My submissions"]]},faculty:{l:"Faculty",id:"FAC-014",nav:[["home","Feedback summaries"]]},hod:{l:"HOD",id:"HOD-CSE",nav:[["home","Participation"]]},admin:{l:"Administrator",id:"admin",nav:[["home","Campaigns"],["new","New campaign"],["rep","Reports"]]}};
+const D={user:null,role:"student",view:"home",open:null,note:"",camps:[],enrolled:40,sum:null};
+let role="student",msg="",token=null;
+const em=e=>e.status?e.message:"Cannot reach the server. Check your connection and try again.";
+async function api(path,opt={}){
+ const r=await fetch(API+path,{method:opt.method||"GET",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
+ let j={};try{j=await r.json()}catch(_){}
+ if(r.status==401&&token){token=null;D.user=null;msg="Session expired. Please sign in again.";render()}
+ if(!r.ok)throw Object.assign(new Error(j.error||"Request failed"),{status:r.status});
+ return j}
+async function load(){const j=await api("/api/campaigns");D.camps=j.campaigns;D.enrolled=j.enrolled}
+const f1=n=>n.toFixed(1);
+const camp=id=>D.camps.find(c=>c.id==id);
+const bar=(l,v,max=5,t)=>`<div class="br"><span>${l}</span><i style="--w:${max?(v/max*100).toFixed(0):0}%"></i><b>${t??f1(v)}</b></div>`;
+const row=(c,x)=>`<article class="row"><div><h3>${esc(c.title)}</h3><p>${esc(c.who)}. ${c.st=="open"?"Closes":"Closed"} ${esc(c.ends)}.</p></div>${x}</article>`;
+const chip=t=>`<span class="chip">${t}</span>`;
+const render=()=>{$("#app").innerHTML=D.user?shell():login()};
+const go=async k=>{D.view=k;D.open=null;D.note="";if(token){try{await load()}catch(_){}}render()};
+async function out(){try{await api("/api/logout",{method:"POST"})}catch(_){}token=null;D.user=null;D.open=null;msg="";render()}
+const pick=r=>{role=r;msg="";render()};
+
+function login(){return `<main class="lg"><section class="hero"><h1>Tell us how the semester is going.</h1><p>Rate your faculty, subjects and campus facilities in about ten minutes. Anonymous forms never link your answers to your name.</p><div class="scale" aria-hidden="true">${[1,2,3,4,5].map(i=>`<div class="tile"><b>${i}</b><span>${L[i]}</span></div>`).join("")}</div></section>
+<form class="card" onsubmit="return signin(event)"><h2>Sign in</h2><div class="tabs">${Object.keys(U).map(r=>`<button type="button" class="${r==role?"on":""}" onclick="pick('${r}')">${U[r].l}</button>`).join("")}</div>
+<label>User ID<input id="uid" value="${U[role].id}" autocomplete="username"></label><label>Password<input id="pw" type="password" value="demo123" autocomplete="current-password"></label>
+<p class="err" role="alert">${esc(msg)}</p><button class="pri">Sign in</button><p class="hint">Demo accounts: every role signs in with the prefilled password, demo123.</p></form></main>`}
+async function signin(e){e.preventDefault();
+ try{const j=await api("/api/login",{method:"POST",body:{role,userId:$("#uid").value.trim(),password:$("#pw").value}});
+  token=j.token;D.user=U[role];D.role=role;D.view="home";D.open=null;D.note="";msg="";await load();render()}
+ catch(x){msg=em(x);$(".err").textContent=msg}
+ return false}
+
+function shell(){const u=D.user;return `<header class="bar"><div class="brand">CFMS<small>College Feedback</small></div><div class="who">${chip(u.l)}<button class="ghost" style="margin:0" onclick="out()">Sign out</button></div></header>
+<nav class="nav">${u.nav.map(([k,t])=>`<button class="${D.view==k&&!D.open?"on":""}" onclick="go('${k}')">${t}</button>`).join("")}</nav>
+<main class="wrap">${D.note?`<p class="ok" role="status">${esc(D.note)}</p>`:""}${({student:stu,faculty:fac,hod,admin:adm})[D.role]()}</main>`}
+
+function stu(){if(D.open)return form(D.open);
+if(D.view=="hist"){const h=D.camps.filter(c=>c.done);return `<h1>My submissions</h1>`+(h.length?h.map(c=>row(c,chip("Submitted"))).join(""):`<p class="empty">You haven’t submitted any feedback yet. Open forms are listed under “Open forms”.</p>`)}
+const o=D.camps.filter(c=>c.st=="open");
+return `<h1>Open feedback forms</h1><p class="sub">You can submit each form once.</p>`+(o.length?o.map(c=>row(c,c.done?chip("Submitted"):`<button class="pri" onclick="D.open=${c.id};D.note='';render()">Fill form</button>`)).join(""):`<p class="empty">No forms are open. You’ll see a notice here when a campaign starts.</p>`)}
+function form(id){const c=camp(id);return `<button class="ghost" onclick="D.open=null;render()">Back to forms</button><h1>${esc(c.title)}</h1><p class="sub">${esc(c.who)}. Rate each item from 1 (poor) to 5 (excellent). Comments are optional.</p>
+<form style="margin-top:1.4rem" onsubmit="return send(event,${id})">${Q[c.kind].map((q,i)=>`<fieldset><legend>${q}</legend><div class="scale">${[1,2,3,4,5].map(v=>`<label class="tile"><input type="radio" name="q${i}" value="${v}"><b>${v}</b><span>${L[v]}</span></label>`).join("")}</div></fieldset>`).join("")}
+<label class="blk">Comments (optional)<textarea id="cm" rows="3" maxlength="500"></textarea></label>
+<label class="chk"><input type="checkbox" id="an"> Submit anonymously. Your name is not stored with your answers.</label>
+<p class="err" id="err" role="alert"></p><button class="pri">Submit feedback</button></form>`}
+async function send(e,id){e.preventDefault();const f=e.target,err=$("#err");
+ if(camp(id).done){err.textContent="You have already submitted this form.";return false}
+ const r=Q[camp(id).kind].map((_,i)=>+(f.querySelector(`input[name=q${i}]:checked`)||{}).value||0),m=r.filter(x=>!x).length;
+ if(m){err.textContent=`Rate every item before submitting. ${m} still need a rating.`;return false}
+ try{await api(`/api/campaigns/${id}/submit`,{method:"POST",body:{ratings:r,comment:f.cm.value.trim(),anonymous:f.an.checked}});D.open=null;D.note="Feedback submitted. Thank you.";await load();render()}
+ catch(x){err.textContent=em(x)}
+ return false}
+
+function fac(){if(D.open)return summ();
+return `<h1>Feedback summaries</h1><p class="sub">You see results for your own subjects only, after the administrator releases them.</p>`+D.camps.filter(c=>c.kind=="t").map(c=>row(c,c.rel?`<button class="pri" onclick="openSum(${c.id})">View summary</button>`:chip("Not released"))).join("")}
+async function openSum(id){try{D.sum=await api(`/api/campaigns/${id}/summary`);D.open=id;D.note=""}catch(x){D.note=em(x)}render()}
+function summ(){const s=D.sum,back=`<button class="ghost" onclick="D.open=null;render()">Back</button><h1>${esc(s.title)}</h1><p class="sub">${esc(s.who)}</p>`;
+if(s.withheld)return back+`<p class="empty">Only ${s.n} response${s.n==1?"":"s"} so far. Summaries appear after ${s.min} responses so no student can be identified.</p>`;
+const mx=Math.max(...s.dist);
+return back+`<div class="stats"><div><b>${f1(s.all)}</b><span>Average rating</span></div><div><b>${s.n}</b><span>Responses</span></div><div><b>${f1(s.deptAvg)}</b><span>Department average</span></div></div><h2>Average by question</h2>`+Q[s.kind].map((q,i)=>bar(q,s.q[i])).join("")+`<h2>Rating distribution</h2>`+s.dist.map((n,i)=>bar(`${i+1}, ${L[i+1]}`,n,mx,n)).join("")+(s.cm.length?`<h2>Comments</h2>`+s.cm.map(t=>`<blockquote>${esc(t)}</blockquote>`).join(""):"")}
+
+function hod(){return `<h1>Participation</h1><p class="sub">Open campaigns below a 50% response rate need a follow-up.</p>`+D.camps.map(c=>{const low=c.rate<50;
+return row({...c,who:`${c.n} of ${D.enrolled} students responded`},low&&c.st=="open"?(c.fu?chip("Follow-up requested"):`<button class="pri" onclick="follow(${c.id})">Request follow-up</button>`):chip(low?"Low participation":c.rate+"%, on track"))}).join("")}
+async function follow(id){try{await api(`/api/campaigns/${id}/followup`,{method:"POST"});await load()}catch(x){D.note=em(x)}render()}
+
+function adm(){const v=D.view;
+if(v=="new")return `<h1>New campaign</h1><form class="card" style="margin-top:1rem" onsubmit="return mk(event)"><label>Title<input id="tt" required maxlength="60"></label><label>Form<select id="kd"><option value="t">Teaching quality</option><option value="f">Campus facilities</option></select></label><label>Closing date<input id="dt" type="date" required></label><p class="err" id="err" role="alert"></p><button class="pri">Launch campaign</button></form>`;
+if(v=="rep")return `<h1>Reports</h1><button class="sm" onclick="csv()">Download CSV</button><div class="tw" style="margin-top:1rem"><table><tr><th>Campaign</th><th>Responses</th><th>Average</th><th>Response rate</th></tr>${D.camps.map(c=>`<tr><td>${esc(c.title)}</td><td>${c.n}</td><td>${c.n?c.avg.toFixed(1):"No data"}</td><td>${c.rate}%</td></tr>`).join("")}</table></div>`;
+const open=D.camps.filter(c=>c.st=="open").length,tot=D.camps.reduce((s,c)=>s+c.n,0);
+return `<h1>Campaigns</h1><div class="stats"><div><b>${open}</b><span>Open campaigns</span></div><div><b>${tot}</b><span>Total responses</span></div><div><b>${D.camps.length-open}</b><span>Closed campaigns</span></div></div>
+<div class="tw"><table><tr><th>Campaign</th><th>Status</th><th>Responses</th><th>Action</th></tr>${D.camps.map(c=>`<tr><td>${esc(c.title)}</td><td>${c.st=="open"?"Open":c.rel?"Closed, released":"Closed"}</td><td>${c.n}</td><td>${c.st=="open"?`<button class="sm" onclick="cl(${c.id})">Close</button>`:c.rel?"Done":`<button class="sm" onclick="rl(${c.id})">Release results</button>`}</td></tr>`).join("")}</table></div>`}
+async function mk(e){e.preventDefault();const err=$("#err");
+ if(!(new Date($("#dt").value+"T23:59:59")>new Date())){err.textContent="Closing date must be after today.";return false}
+ try{await api("/api/campaigns",{method:"POST",body:{title:$("#tt").value.trim(),kind:$("#kd").value,closes:$("#dt").value}});await load();D.view="home";D.note="Campaign launched. Students can see it now.";render()}
+ catch(x){err.textContent=em(x)}
+ return false}
+async function act(id,what,note){try{await api(`/api/campaigns/${id}/${what}`,{method:"POST"});await load();D.note=note(camp(id).title)}catch(x){D.note=em(x)}render()}
+const cl=id=>act(id,"close",t=>`“${t}” closed.`);
+const rl=id=>act(id,"release",t=>`Results for “${t}” released to faculty.`);
+async function csv(){try{const r=await fetch(API+"/api/reports.csv",{headers:{Authorization:"Bearer "+token}});if(!r.ok)throw new Error();const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download="cfms-report.csv";a.click()}catch(_){D.note="Could not download the report.";render()}}
+render();
+</script>
+</body>
+</html>
